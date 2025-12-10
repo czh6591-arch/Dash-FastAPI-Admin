@@ -19,6 +19,8 @@ async def init_create_table():
     :return:
     """
     logger.info('初始化数据库连接...')
+    # 导入实体类确保被Base.metadata识别
+    from module_Conversation.entity.do.conversation_do import Conversation, Message, MessageContent
     async with async_engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
     logger.info('数据库连接成功')
